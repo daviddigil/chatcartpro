@@ -42,7 +42,7 @@
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/logo/logo.png">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<link rel="stylesheet" href="/css/main.css?v=20260811h">
+<link rel="stylesheet" href="/css/main.css?v=20261129b">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -206,13 +206,22 @@
       <span class="logo-mark"><img src="/logo/logo.png" alt="" width="32" height="32" loading="eager"></span> <span class="logo-text">ChatCart Pro AI</span>
     </a>
     <div class="nav-links" id="navLinks">
-      <a href="#modes" data-i18n="nav_product">Product</a>
-      <a href="#industries" data-i18n="nav_industries">Industries</a>
-      <a href="#benefits" data-i18n="nav_how">How it works</a>
-      <a href="/ai-voice-calling-agent/">Voice AI</a>
-      <a href="/restaurant-pos-voice-chat/">Restaurant POS</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-toggle" aria-expanded="false" aria-haspopup="true"><span data-i18n="nav_product">Products</span> <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></button>
+        <div class="nav-dd-menu" role="menu">
+          <a href="/#modes" role="menuitem"><strong>WhatsApp AI Employee</strong><small>Takes orders and bookings on WhatsApp</small></a>
+          <a href="/ai-voice-calling-agent/" role="menuitem"><strong>Voice AI</strong><small>24x7 AI phone agent for your business line</small></a>
+          <a href="/ai-avatar-agent/" role="menuitem"><strong>AI Avatar Agent</strong><small>A talking video AI for your website</small></a>
+          <a href="/ai-chatbot-for-website/" role="menuitem"><strong>AI Chatbot for Websites</strong><small>Embeddable chat that answers from your knowledge</small></a>
+          <a href="/restaurant-pos-voice-chat/" role="menuitem"><strong>Restaurant POS</strong><small>Counter, voice and WhatsApp orders in one system</small></a>
+          <a href="/restaurant-billing-software/" role="menuitem"><strong>Restaurant Billing Software</strong><small>Billing and reports with AI ordering</small></a>
+          <a href="/whatsapp-ai-lead-escalation/" role="menuitem"><strong>Lead Capture &amp; Escalation</strong><small>Capture leads and hand off to sales</small></a>
+          <a href="/meta-ai-business-agent-setup/" role="menuitem"><strong>Meta AI Agent Setup</strong><small>We set up Meta AI for WhatsApp and Instagram</small></a>
+        </div>
+      </div>
+      <a href="/#industries" data-i18n="nav_industries">Industries</a>
       <a href="/pricing/" data-i18n="nav_pricing">Pricing</a>
-      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a href="/#faq" data-i18n="nav_faq">FAQ</a>
       <a href="/ar/" lang="ar" dir="rtl">العربية</a>
       <div class="nav-links-mobile-extra">
         <a href="#demo" class="btn btn-primary" data-i18n="nav_cta">Book a Demo</a>
@@ -509,6 +518,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
-<script src="/js/main.js" defer></script>
+<script src="/js/main.js?v=20261129" defer></script>
 </body>
 </html>
