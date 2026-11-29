@@ -32,7 +32,7 @@
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/logo/logo.png">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<link rel="stylesheet" href="/css/main.css?v=20261129b">
+<link rel="stylesheet" href="/css/main.css?v=20261130">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ChatCart Pro AI">
 <meta property="og:title" content="AI Avatar Agent for Websites | Talking Video AI Employee | ChatCart Pro AI">
@@ -173,7 +173,11 @@
   .av-eye.l{left:26%;} .av-eye.r{right:26%;}
   .av-body{position:absolute; left:50%; bottom:0; width:100%; height:52%; transform:translateX(-50%); border-radius:50% 50% 0 0 / 40% 40% 0 0; background:linear-gradient(180deg,#25d366,#128c7e);}
   .av-caption{position:absolute; left:12px; right:12px; bottom:12px; z-index:2; background:rgba(0,0,0,.6); color:#fff; font-size:13px; line-height:1.45; padding:9px 12px; border-radius:12px; backdrop-filter:blur(6px);}
-  .av-bar{display:flex; align-items:center; gap:10px; padding:12px 14px; border-top:1px solid var(--border);}
+  .av-bar{display:flex; align-items:center; gap:10px; padding:12px 14px; border-top:1px solid var(--border); cursor:pointer; -webkit-tap-highlight-color:transparent; min-height:64px;}
+  .av-video{cursor:pointer;}
+  .av-toggle{cursor:pointer; min-height:32px; display:inline-flex; align-items:center;}
+  .av-toggle.is-warn{color:#b3261e; border-color:#b3261e;}
+  @media (max-width:600px){.av-mic{width:46px; height:46px;} .av-bar{min-height:72px;}}
   .av-mic{width:38px; height:38px; border-radius:50%; background:var(--lime); color:#0a0a0a; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
   .av-mic .ico-svg{width:18px; height:18px;}
   .av-wave{display:flex; align-items:center; gap:3px; height:24px; flex:1;}
@@ -317,15 +321,15 @@
         <div class="float-card fc1"><div class="big">Video + Voice</div><div class="lbl">A talking presenter, not just a chat bubble</div></div>
         <div class="float-card fc2"><div class="big">Live KB</div><div class="lbl">Answers grounded in your real business content</div></div>
 
-        <div class="av-card" role="img" aria-label="Illustration of an AI avatar agent talking to a website visitor with live captions">
+        <div class="av-card" role="group" aria-label="AI avatar presenter with sound control">
           <div class="av-video">
             <video id="avVideo" class="av-media" src="/ai-avatar-agent/presenter.mp4" poster="/ai-avatar-agent/presenter.jpg" autoplay muted loop playsinline preload="auto" aria-label="AI avatar presenter speaking to the camera"></video>
             <span class="av-badge"><span class="av-live"></span> AI avatar &middot; live</span>
           </div>
-          <div class="av-bar">
+          <div class="av-bar" id="avBar">
             <button type="button" class="av-mic" id="avSound" aria-pressed="false" aria-label="Hear the avatar speak"><svg class="ico-svg" aria-hidden="true"><use href="#icon-mic"></use></svg></button>
             <span class="av-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span class="av-toggle" id="avSoundLbl">Tap to hear</span>
+            <span class="av-toggle" id="avSoundLbl" aria-live="polite">Tap to hear</span>
           </div>
         </div>
 
@@ -620,28 +624,54 @@
 
 
 <script>
-  /* Hero avatar video: muted autoplay loop, tap to hear. Respects reduced motion. */
+  /* Hero avatar video: muted autoplay loop; tap anywhere on the sound bar (or the video) to hear it. */
   (function(){
     var v = document.getElementById('avVideo');
+    var bar = document.getElementById('avBar');
     var btn = document.getElementById('avSound');
     var lbl = document.getElementById('avSoundLbl');
     var wave = document.querySelector('.av-wave');
+    var box = document.querySelector('.av-video');
     if(!v || !btn) return;
     if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
       v.removeAttribute('autoplay'); v.pause();
     }
-    function setState(on){
+    function setState(on, warn){
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if(lbl) lbl.textContent = on ? 'Mute' : 'Tap to hear';
+      btn.setAttribute('aria-label', on ? 'Mute the avatar' : 'Hear the avatar speak');
+      if(lbl){
+        lbl.textContent = warn || (on ? 'Tap to mute' : 'Tap to hear');
+        lbl.classList.toggle('is-warn', !!warn);
+      }
       if(wave) wave.style.opacity = on ? '1' : '.45';
     }
+    function turnOn(){
+      v.muted = false; v.volume = 1;
+      try{ v.currentTime = 0; }catch(e){}   /* greet from the top */
+      var p = v.play();
+      var ok = function(){ setState(!v.muted); };
+      var blocked = function(){
+        v.muted = true; v.play().catch(function(){});
+        setState(false, 'Sound blocked - tap again');
+      };
+      if(p && p.then){ p.then(ok, blocked); } else { ok(); }
+    }
+    function toggle(e){
+      if(e) e.preventDefault();
+      if(v.muted){ turnOn(); } else { v.muted = true; setState(false); }
+    }
     setState(false);
-    btn.addEventListener('click', function(){
-      v.muted = !v.muted;
-      if(!v.muted){ v.currentTime = 0; }  /* restart so she greets from the top */
-      var p = v.play(); if(p && p.catch) p.catch(function(){});
-      setState(!v.muted);
-    });
+    var last = 0;
+    function guarded(e){                       /* one toggle per tap even if touch+click both fire */
+      var now = Date.now(); if(now - last < 350) return; last = now; toggle(e);
+    }
+    bar.addEventListener('click', guarded);
+    if(box) box.addEventListener('click', guarded);
+    v.addEventListener('error', function(){ setState(false, 'Audio unavailable'); });
+    /* If autoplay was blocked (e.g. battery saver), start it on first tap as well */
+    if(v.paused && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+      v.play().catch(function(){});
+    }
   })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
