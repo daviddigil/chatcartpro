@@ -87,7 +87,7 @@
       "name": "Is the avatar agent live today?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The avatar agent is in early access. We are onboarding a small number of businesses first and configuring each one by hand. Book a demo and we will show you the current build and tell you honestly what is ready and what is on the roadmap."
+        "text": "The avatar studio is available in early access. Create your own agent, add business knowledge, publish the website widget and test its text conversations. Realistic live video depends on the configured video provider."
       }
     },
     {
@@ -95,7 +95,7 @@
       "name": "Does it use the same brain as my WhatsApp and website chatbot?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The avatar is a new way to meet the same ChatCart Pro AI employee. It uses the same knowledge base, tone and handoff rules as your WhatsApp agent and website chat widget, so answers stay consistent across text, voice and video."
+        "text": "The avatar studio currently has its own knowledge base, identity and lead history. Connected ChatCartPro channel integration is planned."
       }
     },
     {
@@ -311,11 +311,13 @@
     <div class="wrap">
       <span class="eyebrow">New &middot; Early access</span>
       <h1><span>Give your website a face and a voice with an</span> <span class="highlight">AI Avatar Agent</span></h1>
-      <p class="sub">A talking AI employee that greets every visitor on video, listens, answers out loud from your own knowledge base, and hands ready-to-buy visitors to your team, day and night. Same brain as your WhatsApp and website chat agents, now with a presence people actually respond to.</p>
+      <p class="sub">Configure a realistic AI assistant for sales and customer support. Train it on your business, choose an avatar, connect your product catalog and deploy it on your website.</p>
       <div class="hero-ctas">
-        <a href="#demo" class="btn btn-primary">Book a Demo</a>
+        <a href="https://avatar.chatcartpro.com/dashboard.html" class="btn btn-primary">Create your AI Avatar</a>
+        <a href="https://avatar.chatcartpro.com/call.html?agent=demo" class="btn btn-outline">Try the interactive demo</a>
+        <a href="#demo" class="btn btn-outline">Book a Demo</a>
       </div>
-      <p class="hero-note">Prefer typing or no microphone? The same agent falls back to chat automatically.</p>
+      <p class="hero-note">The studio is available for early access. Realistic live video is enabled when your video provider is configured. The interactive demo also supports text.</p>
 
       <div class="mock-stage">
         <div class="float-card fc1"><div class="big">Video + Voice</div><div class="lbl">A talking presenter, not just a chat bubble</div></div>
@@ -323,8 +325,8 @@
 
         <div class="av-card" role="group" aria-label="AI avatar presenter with sound control">
           <div class="av-video">
-            <video id="avVideo" class="av-media" src="/ai-avatar-agent/presenter.mp4" poster="/ai-avatar-agent/presenter.jpg" autoplay muted loop playsinline preload="auto" aria-label="AI avatar presenter speaking to the camera"></video>
-            <span class="av-badge"><span class="av-live"></span> AI avatar &middot; live</span>
+            <video id="avVideo" class="av-media" src="/ai-avatar-agent/presenter.mp4" poster="/ai-avatar-agent/avatar-hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="AI avatar presenter speaking to the camera"></video>
+            <span class="av-badge">AI avatar &middot; recorded preview</span>
           </div>
           <div class="av-bar" id="avBar">
             <button type="button" class="av-mic" id="avSound" aria-pressed="false" aria-label="Hear the avatar speak"><svg class="ico-svg" aria-hidden="true"><use href="#icon-mic"></use></svg></button>
@@ -333,8 +335,8 @@
           </div>
         </div>
 
-        <div class="float-card fc3"><div class="big">Interruptible</div><div class="lbl">Visitors can talk over it, like a real conversation</div></div>
-        <div class="float-card fc4"><div class="big">Lead Handoff</div><div class="lbl">Buying intent triggers your demo form automatically</div></div>
+        <div class="float-card fc3"><div class="big">Interruptible</div><div class="lbl">LiveAvatar sessions support conversational voice interactions</div></div>
+        <div class="float-card fc4"><div class="big">Lead Handoff</div><div class="lbl">Visitors can leave details for your team</div></div>
       </div>
     </div>
   </section>
@@ -355,6 +357,24 @@
     </div>
   </section>
 
+
+  <section id="avatar-studio" class="section-pastel section-pastel-mint">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Avatar Studio</span>
+        <h2>Choose the face of your business</h2>
+        <p>Original realistic avatar concepts for professional sales and support experiences.</p>
+      </div>
+      <div style="max-width:980px;margin:0 auto;border-radius:24px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)">
+        <img src="/ai-avatar-agent/avatar-portraits.jpg" alt="Three original AI avatar portraits: Ava, Maya and Alex" width="1200" height="800" loading="lazy" style="width:100%;height:auto;display:block">
+      </div>
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:28px">
+        <a class="btn btn-primary" href="https://avatar.chatcartpro.com/dashboard.html">Open Avatar Studio</a>
+        <a class="btn btn-outline" href="https://avatar.chatcartpro.com/call.html?agent=demo">Try the agent</a>
+      </div>
+    </div>
+  </section>
+
   <section id="how">
     <div class="wrap">
       <div class="section-head">
@@ -363,10 +383,10 @@
         <p>Set it up once and it works the same way everywhere your customers meet you.</p>
       </div>
       <div class="benefits-grid" style="grid-template-columns:repeat(4,1fr);">
-        <div class="benefit-card"><div class="ico"><svg class="ico-svg" aria-hidden="true"><use href="#icon-globe"></use></svg></div><h4>1. Learns your business</h4><p>We build the knowledge base from your website, services, pricing, policies and FAQs.</p></div>
-        <div class="benefit-card"><div class="ico"><svg class="ico-svg" aria-hidden="true"><use href="#icon-video"></use></svg></div><h4>2. Pick a presenter</h4><p>Choose a face, voice and language, and match your brand colors and logo.</p></div>
+        <div class="benefit-card"><div class="ico"><svg class="ico-svg" aria-hidden="true"><use href="#icon-globe"></use></svg></div><h4>1. Learns your business</h4><p>Import a website page or add documents, services, pricing, policies and FAQs from the self-service studio.</p></div>
+        <div class="benefit-card"><div class="ico"><svg class="ico-svg" aria-hidden="true"><use href="#icon-video"></use></svg></div><h4>2. Pick a presenter</h4><p>Select a realistic avatar portrait, voice and language, then configure your agent identity.</p></div>
         <div class="benefit-card"><div class="ico"><svg class="ico-svg" aria-hidden="true"><use href="#icon-zap"></use></svg></div><h4>3. Paste one snippet</h4><p>Add a single script tag to your site. No app for visitors, no site rebuild.</p></div>
-        <div class="benefit-card"><div class="ico"><svg class="ico-svg" aria-hidden="true"><use href="#icon-handshake"></use></svg></div><h4>4. Converts and hands off</h4><p>Buying intent opens your demo form, and unknown questions go to your team, not a guess.</p></div>
+        <div class="benefit-card"><div class="ico"><svg class="ico-svg" aria-hidden="true"><use href="#icon-handshake"></use></svg></div><h4>4. Converts and hands off</h4><p>Capture contact details and route follow-up requests to your studio's lead list.</p></div>
       </div>
     </div>
   </section>
@@ -376,7 +396,7 @@
       <div class="section-head">
         <span class="eyebrow">One agent, every channel</span>
         <h2>Same knowledge. Same personality. Text, voice and video.</h2>
-        <p>Your avatar is not a separate bot to maintain. It is the ChatCart Pro AI employee you already use, with a new way to meet customers.</p>
+        <p>Manage your avatar knowledge and conversations in the dedicated studio. The ChatCartPro suite also offers text and voice agents.</p>
       </div>
       <div class="mode-grid-3">
         <div class="mode-card orders"><span class="tag"><svg class="ico-svg" aria-hidden="true"><use href="#icon-chat"></use></svg><span>Chat</span></span><h3>WhatsApp and website chat</h3><p class="desc">Orders, bookings and questions over text, in 40+ languages, including voice notes and photos.</p></div>
@@ -424,7 +444,7 @@
       <div class="section-head">
         <span class="eyebrow">Compared</span>
         <h2>Avatar agent vs. the chat widget</h2>
-        <p>Both run on the same ChatCart Pro AI brain. Pick the experience that suits your visitors, or run both.</p>
+        <p>Choose the experience that suits your visitors. The avatar studio supports its own business knowledge and contact requests.</p>
       </div>
       <div class="compare-wrap">
         <table class="compare">
@@ -433,7 +453,7 @@
             <tr><td>Experience</td><td>Typed chat bubble</td><td>Talking video presenter with voice and captions</td></tr>
             <tr><td>Best for</td><td>Quick questions, support</td><td>Product walkthroughs, onboarding, lead qualification</td></tr>
             <tr><td>Visitor effort</td><td>Must type</td><td>Just talk, or switch to chat</td></tr>
-            <tr><td>Knowledge and handoff</td><td>Your knowledge base, demo-form handoff</td><td>Same knowledge base and handoff</td></tr>
+            <tr><td>Knowledge and handoff</td><td>Your knowledge base, demo-form handoff</td><td>Business knowledge and lead capture</td></tr>
             <tr><td>Availability</td><td>Live</td><td>Early access</td></tr>
           </tbody>
         </table>
@@ -451,8 +471,8 @@
       </div>
       <div class="faq-list">
         <div class="faq-item open"><button class="faq-q"><span>What is an AI avatar agent?</span> <span class="chev">&#9662;</span></button><div class="faq-a" style="max-height:400px;"><p>An AI avatar agent is an AI employee with a face and a voice. Instead of only typing in a chat bubble, it appears on your website as a talking video presenter, listens to the visitor, and answers out loud from your own business knowledge base. Visitors can still switch to plain chat at any time.</p></div></div>
-        <div class="faq-item"><button class="faq-q"><span>Is the avatar agent live today?</span> <span class="chev">&#9662;</span></button><div class="faq-a"><p>The avatar agent is in early access. We are onboarding a small number of businesses first and configuring each one by hand. Book a demo and we will show you the current build and tell you honestly what is ready and what is on the roadmap.</p></div></div>
-        <div class="faq-item"><button class="faq-q"><span>Does it use the same brain as my WhatsApp and website chatbot?</span> <span class="chev">&#9662;</span></button><div class="faq-a"><p>Yes. The avatar is a new way to meet the same ChatCart Pro AI employee. It uses the same knowledge base, tone and handoff rules as your WhatsApp agent and website chat widget, so answers stay consistent across text, voice and video.</p></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Is the avatar agent live today?</span> <span class="chev">&#9662;</span></button><div class="faq-a"><p>The avatar studio is available in early access. Create your own agent, add business knowledge, publish the website widget and test its text conversations. Realistic live video depends on the configured video provider.</p></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Does it use the same brain as my WhatsApp and website chatbot?</span> <span class="chev">&#9662;</span></button><div class="faq-a"><p>The avatar studio currently has its own knowledge base, identity and lead history. Connected ChatCartPro channel integration is planned.</p></div></div>
         <div class="faq-item"><button class="faq-q"><span>What if a visitor does not want video or has no microphone?</span> <span class="chev">&#9662;</span></button><div class="faq-a"><p>The agent falls back gracefully. If the microphone is blocked, the connection is slow or the visitor simply prefers typing, the same agent keeps working as a normal chat widget, so nobody is left with a broken experience.</p></div></div>
         <div class="faq-item"><button class="faq-q"><span>Which languages does it speak?</span> <span class="chev">&#9662;</span></button><div class="faq-a"><p>ChatCart Pro AI already understands 40+ languages in text. Spoken language and voice availability depend on the voice you choose, and we confirm the exact list for your language and region during the demo.</p></div></div>
         <div class="faq-item"><button class="faq-q"><span>Can I use my own face or voice?</span> <span class="chev">&#9662;</span></button><div class="faq-a"><p>A custom presenter or voice is possible only with the written consent of the person being represented. We do not clone anyone's face or voice without it. Otherwise you can choose from a catalog of ready-made presenters and voices.</p></div></div>
@@ -525,7 +545,7 @@
     <div class="wrap">
       <div class="cta-band">
         <h2>Ready to meet your website's new front-desk presenter?</h2>
-        <p>Join early access and we will configure an avatar agent around your business.</p>
+        <p>Create an account in the self-service studio or book an onboarding demo.</p>
         <a href="#demo" class="btn btn-primary">Book a Demo</a>
       </div>
     </div>
